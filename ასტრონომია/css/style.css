@@ -1,0 +1,219 @@
+/* ======================================= */
+/* ძირითადი სტილები */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: "Sylfaen", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #000; overflow-x: hidden; }
+/* ფონური ვიდეო wrapper */
+.bg-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -3;
+}
+
+/* თვითონ ვიდეო */
+.bg-wrap video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: none; /* აუცილებელია, რომ ფერები ბუნებრივი იყოს */
+  opacity: 1;   /* შეგიძლია 0.8 გახადო თუ წინა ფენები გაქვს */
+}
+
+/* ძირითადი სტილი */
+body {
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ღილაკი */
+.mode-btn {
+  padding: 10px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #444;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.mode-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Light Mode */
+.light-mode {
+  background: #f7f7f7;
+  color: #111;
+}
+
+.light-mode .mode-btn {
+  background: #ddd;
+  color: #000;
+}
+
+/* Dark Mode */
+.dark-mode {
+  background: #0e0e1a;
+  color: #f5f5f7;
+}
+
+.dark-mode .mode-btn {
+  background: #222;
+  color: white;
+}
+
+/* ბლოკების Example */
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
+}
+
+.light-mode .card {
+  background: rgba(0,0,0,0.08);
+}
+/* ვიდეოს ზედა ფილი */
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0); /* Light Mode = არა ბნელი */
+  z-index: -2;
+  transition: background 0.5s ease;
+}
+
+/* Dark Mode ვიდეოს ბნელი ეფექტი */
+body.dark-mode .video-overlay {
+  background: rgba(0,0,0,0.5);
+}
+
+body.dark-mode .mode-btn {
+  background: #000000aa;
+  color: white;
+}
+
+
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('images/stars.jpg') repeat;
+}
+
+header {
+  position: relative;
+  padding: 20px 16px;
+  text-align: center;
+  background-color: #3b2e5a; /* მუქი იასამნისფერი */
+  color: #fff;
+}
+header h1 { margin:0; font-size: clamp(20px,3vw,34px); letter-spacing:1px; }
+nav { margin-top: 10px; display: flex; gap: 18px; justify-content: center; }
+nav a { color: #fff; text-decoration: none; padding:6px 10px; border-radius:8px; transition: 0.3s; }
+nav a:hover { background-color: rgba(255,255,255,0.15); }
+
+/* ======================================= */
+/* Main */
+main { padding: 28px 16px; max-width: 1100px; margin:0 auto; }
+.card {
+  background: rgba(255,255,255,0.85); /* მსუბუქი გამჭვირვალე */
+  padding: 60px;
+  border-radius: 50px;
+  margin-bottom: 60px;
+  box-shadow: 0 8px 50px rgba(0,0,0,0.15);
+  border: 1px solid rgba(0,0,0,0.05);
+  color: #000;
+}
+#sunMoonCanvas {
+  width: 100%;
+  max-width: 800px;
+  height: 250px;
+  display: block;
+  margin: 0 auto;
+  background: linear-gradient(to top, #87ceeb, #e0f7fa); /* ცის ფონი */
+  border-radius: 12px;
+}
+
+/* გალერეა */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 16px;
+}
+.gallery img {
+  width: 230px;
+  height:250px;
+  object-fit: cover;
+  border-radius:10px;
+  display:block;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery img:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* ======================================= */
+/* Footer */
+footer {
+  padding: 18px;
+  text-align: center;
+  background-color: #3b2e5a; /* მუქი იასამნისფერი */
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.links {
+  display: flex;
+  gap:12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+.links a {
+  color: #fff;
+  text-decoration: none;
+  padding:6px 8px;
+  border-radius:8px;
+  transition:0.3s;
+}
+.links a:hover { color: #f4a261; } /* ოქროსფერი ჰოვერზე */
+
+/* ======================================= */
+/* ტიპოგრაფია */
+h2 { margin-top:0; color: #3b2e5a; } /* სათაურები მუქი იასამნისფერი */
+p { line-height: 1.6; color: #000; }
+
+/* ======================================= */
+/* მობილური */
+@media (max-width:600px){
+  .gallery img { height:120px; }
+  header { padding: 14px; }
+}
+/* DARK MODE – ყველა ტექსტი გათეთრდეს */
+/* Dark Mode ტექსტის ფერები */
+body {
+  color: var(--text-color); /* ყველა ძირითადი ტექსტი */
+}
+
+h1, h2, h3, h4, p, a, li, span, nav a, footer, .card {
+  color: inherit; /* გადადის body-ის ფერზე */
+}
+
+/* Dark mode class–ის შემთხვევაში უბრალოდ შეცვალე CSS variable */
+body.dark-mode {
+  --text-color: #ffffff;
+}
+
+body.light-mode {
+  --text-color: #111111;
+}
+
